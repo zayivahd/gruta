@@ -1,11 +1,47 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <title>Sun Son Solar - Auth</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+  <div class="container">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('signup')">Sign Up</button>
+      <button class="tab-btn" onclick="showTab('login')">Login</button>
+    </div>
+
+    <!-- Sign Up Form -->
+    <div id="signup" class="tab-content active">
+      <h2>Create Account</h2>
+      <form id="signupForm">
+        <input type="text" id="fullName" placeholder="Full Name" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="tel" id="phone" placeholder="Phone Number" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+        <button type="submit">Sign Up</button>
+      </form>
+    </div>
+
+    <!-- Login Form -->
+    <div id="login" class="tab-content">
+      <h2>Login</h2>
+      <form id="loginForm">
+        <input type="email" id="loginEmail" placeholder="Email" required>
+        <input type="password" id="loginPassword" placeholder="Password" required>
+        <button type="submit">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="dashboard" class="hidden">
+    <h1>Welcome to Sun Son Solar ☀️</h1>
+    <p>You are logged in successfully.</p>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>

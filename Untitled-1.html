@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sun Son Solar - Registration</title>
+  <style>
+    /* Static Sun on the side */
+    #sun {
+      position: absolute;
+      right: 50px;
+      top: 50%;
+      width: 150px;
+      height: 150px;
+      margin-top: -75px;
+      background: radial-gradient(circle, #ffeb3b 40%, #fbc02d 70%, #f57f17 100%);
+      border-radius: 50%;
+      z-index: 0;
+      opacity: 0.8;
+    }
+
+    /* Static planets */
+    .planet {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      opacity: 0.7;
+    }
+
+    .planet1 {
+      left: 20%;
+      top: 20%;
+      background: radial-gradient(circle, #2196f3 40%, #0d47a1 100%);
+    }
+
+    .planet2 {
+      left: 60%;
+      top: 40%;
+      background: radial-gradient(circle, #9c27b0 40%, #4a148c 100%);
+    }
+
+    .planet3 {
+      left: 80%;
+      top: 70%;
+      background: radial-gradient(circle, #4caf50 40%, #1b5e20 100%);
+    }
+
+    /* Container stays above planets */
+    #container {
+      position: relative;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body style="font-family:'Segoe UI', sans-serif; background:linear-gradient(135deg,#6a1b9a,#00acc1); display:flex; justify-content:center; align-items:center; height:100vh; margin:0; color:#333; overflow:hidden;">
+
+  <!-- Static Sun on the side -->
+  <div id="sun"></div>
+
+  <!-- Static planets -->
+  <div class="planet planet1"></div>
+  <div class="planet planet2"></div>
+  <div class="planet planet3"></div>
+
+  <div id="container" style="background:#fff; padding:30px; border-radius:12px; width:400px; box-shadow:0 6px 16px rgba(0,0,0,0.2); opacity:0; transition:opacity 1.5s ease;">
+    <h1 style="color:#6a1b9a; text-align:center; margin-bottom:20px;">Sun Son Solar ☀️</h1>
+
+    <!-- Feedback area -->
+    <div id="feedback" style="margin-bottom:15px; text-align:center; font-size:14px; color:#00acc1;"></div>
+
+    <!-- Registration Form -->
+    <h2 style="color:#00acc1; font-size:18px; margin-bottom:10px;">Create Account</h2>
+    <form id="signupForm" style="text-align:left;">
+      <small style="color:#555;">Password must be at least 6 characters</small><br>
+
+      <label for="fullName" style="font-weight:bold; color:#6a1b9a;">Full Name</label>
+      <input type="text" id="fullName" placeholder="Enter your full name" required
+        style="width:100%; padding:10px; margin:6px 0 12px; border:1px solid #ccc; border-radius:6px; background:#f9f9f9;">
+
+      <label for="email" style="font-weight:bold; color:#6a1b9a;">Email</label>
+      <input type="email" id="email" placeholder="Enter your email" required
+        style="width:100%; padding:10px; margin:6px 0 12px; border:1px solid #ccc; border-radius:6px; background:#f9f9f9;">
+
+      <label for="phone" style="font-weight:bold; color:#6a1b9a;">Phone Number</label>
+      <input type="tel" id="phone" placeholder="Enter your phone number" required
+        style="width:100%; padding:10px; margin:6px 0 12px; border:1px solid #ccc; border-radius:6px; background:#f9f9f9;">
+
+      <label for="password" style="font-weight:bold; color:#6a1b9a;">Password</label>
+      <input type="password" id="password" placeholder="Enter a password" required
+        style="width:100%; padding:10px; margin:6px 0 12px; border:1px solid #ccc; border-radius:6px; background:#f9f9f9;">
+
+      <label for="confirmPassword" style="font-weight:bold; color:#6a1b9a;">Confirm Password</label>
+      <input type="password" id="confirmPassword" placeholder="Re-enter your password" required
+        style="width:100%; padding:10px; margin:6px 0 20px; border:1px solid #ccc; border-radius:6px; background:#f9f9f9;">
+
+      <button type="submit"
+        style="width:100%; padding:12px; background:#00acc1; border:none; border-radius:8px; cursor:pointer; font-weight:bold; color:#fff; font-size:15px; transition:background 0.3s, transform 0.3s;">
+        Register
+      </button>
+    </form>
+  </div>
+
+  <script>
+    // Fade-in container
+    window.onload = () => {
+      document.getElementById('container').style.opacity = 1;
+    };
+
+    // Button hover animations
+    document.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('mouseover', () => {
+        btn.style.background = '#6a1b9a';
+        btn.style.transform = 'scale(1.05)';
+      });
+      btn.addEventListener('mouseout', () => {
+        btn.style.background = '#00acc1';
+        btn.style.transform = 'scale(1)';
+      });
+    });
+
+    // Friendly feedback logic
+    const feedback = document.getElementById('feedback');
+    document.getElementById('signupForm').onsubmit = function(e) {
+      e.preventDefault();
+      feedback.style.color = "#00acc1";
+      feedback.innerText = "✅ Thank you for registering! Your account has been created successfully.";
+    };
+  </script>
+</body>
+</html>
